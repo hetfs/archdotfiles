@@ -11,12 +11,11 @@ Architectural Boundaries
 The architecture follows a single-owner rule: each application configuration has one canonical repository. Other repositories may document integration points, but must not deploy competing copies of the same configuration.
 
 Concern| Owner| Responsibility
-Bash, Zsh, Fish| "hetfs/shell-config" (https://github.com/hetfs/shell-config)| Shell startup, functions, aliases, prompts, and shell integrations
-Neovim| "hetfs/nvim-config" (https://github.com/hetfs/nvim-config)| Neovim configuration and plugin composition
-WezTerm| "hetfs/wezterm-config" (https://github.com/hetfs/wezterm-config)| WezTerm configuration
+Bash, Zsh, Fish, and Yazi on Linux| [hetfs/shell-config](https://github.com/hetfs/shell-config)| Shell configuration, startup files, integrations, and Yazi configuration
+Yazi on Windows| [hetfs/win-config](https://github.com/hetfs/win-config)| Windows-specific Yazi configuration
+Neovim| [hetfs/nvim-config](https://github.com/hetfs/nvim-config)| Neovim configuration and plugin composition
+WezTerm| [hetfs/wezterm-config](https://github.com/hetfs/wezterm-config)| WezTerm configuration
 Arch-specific application dotfiles| hetfs/archdotfiles| User-level application configuration without a dedicated owner
-External Yazi packages| Yazi package manager| Installation and lifecycle of third-party Yazi packages
-External Fish plugins| Fisher, coordinated by shell-config| Installation and lifecycle of third-party Fish plugins
 
 The ownership table is normative. If a configuration gains a dedicated HETFS repository, ownership must be transferred deliberately and duplicate deployment removed.
 
@@ -43,6 +42,7 @@ Non-Goals
 - Replacing Arch Linux package management.
 - Acting as a general-purpose operating-system installer.
 - Owning Bash, Zsh, or Fish configuration.
+- Owning Yazi configuration or plugins.
 - Owning Neovim or WezTerm configuration.
 - Managing secrets or machine-specific runtime state.
 - Silently changing the user's login shell, services, or system security settings.

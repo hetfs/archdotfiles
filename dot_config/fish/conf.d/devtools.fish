@@ -2,142 +2,182 @@
 # │ H │ │ E │ │ T │ │ F │ │ S │
 # └───┘ └───┘ └───┘ └───┘ └───┘
 # ===========================================================
-# 🌍 HETFS LTD. DevTools Fish Abbreviations + Completions
+# HETFS LTD. - DevTools Fish Abbreviations
 # https://github.com/hetfs/archdotfiles
 # ===========================================================
 
 # ===========================================================
-# -------------------------- Abbreviations -----------------
+# Git
 # ===========================================================
 
-# -------------------------- Git ---------------------------
-abbr g git
-abbr gi git init
-abbr gc git clone
-abbr ga git add .
-abbr gap git add -p
-abbr gb git branch
-abbr gba git branch -a
-abbr gbd git branch -d
-abbr gbD git branch -D
-abbr gco git checkout
-abbr gcob git checkout -b
-abbr gcm git commit -m
-abbr gcs git commit -S -m
-abbr gca git commit --amend --no-edit
-abbr gcan git commit --amend -n
-abbr gundo git reset --soft HEAD~1
-abbr gfix 'git commit --amend --no-edit && git push -f'
-abbr gd git diff
-abbr gds 'git diff --staged'
-abbr gdt git difftool
-abbr gdc git difftool --cached
-abbr gf git fetch
-abbr gfa 'git fetch --all --prune'
-abbr gl git pull
-abbr glr 'git pull --rebase'
-abbr gm git merge
-abbr gmf 'git merge --ff-only'
-abbr gp git push
-abbr gpf 'git push -f'
-abbr gpo 'git push origin'
-abbr gpt 'git push --tags'
-abbr gpr 'gh pr create'
-abbr gprv 'gh pr view -w'
-abbr gprc 'gh pr checkout'
-abbr gr 'git rebase -i'
-abbr gra 'git rebase --abort'
-abbr grc 'git rebase --continue'
-abbr grs 'git rebase --skip'
-abbr gs 'git status -sb'
-abbr gsa 'git stash apply'
-abbr gsp 'git stash pop'
-abbr gst git stash
-abbr gsl 'git stash list'
-abbr gt git tag
-abbr gta 'git tag -a'
-abbr gtd 'git tag -d'
-abbr gu 'git reset @ --hard'
-abbr gclean 'git clean -xdf'
-abbr gg 'git log --oneline --graph --decorate'
-abbr ggg 'git log --oneline --graph --decorate --show-signature'
-abbr gls 'git log --stat --oneline'
-abbr gprev 'git show HEAD~1'
-abbr gsha 'git rev-parse HEAD'
-abbr gshort 'git rev-parse --short HEAD'
-abbr gmain 'git checkout main'
-abbr gdev 'git checkout develop'
-abbr gsync 'git fetch origin main && git rebase origin/main'
-abbr gprune 'git remote prune origin'
-abbr gcleanb 'git branch --merged | grep -v "main" | xargs git branch -d'
+abbr --add g git
+abbr --add gi 'git init'
+abbr --add gc 'git clone'
 
-# -------------------------- Docker / Compose ----------------
-abbr d docker
-abbr dc docker-compose
-abbr dcb docker-compose build
-abbr dcd docker-compose down
-abbr dcu docker-compose up -d
-abbr dcr docker-compose run
-abbr dcl docker-compose logs
-abbr dps docker ps
-abbr dpsa 'docker ps -a'
-abbr di docker images
-abbr dnet docker network ls
-abbr dclean 'docker system prune -af'
-abbr dcdu 'docker-compose down && docker-compose build && docker-compose up -d'
+abbr --add ga 'git add .'
+abbr --add gap 'git add -p'
 
-# -------------------------- Kubernetes ----------------------
-abbr k kubectl
-abbr kctx kubectx
-abbr kns kubens
-abbr kgp 'kubectl get pods'
-abbr kgd 'kubectl get deployments'
-abbr kgs 'kubectl get svc'
-abbr kl 'kubectl logs -f'
-abbr ke 'kubectl exec -it'
-abbr kd 'kubectl describe'
-abbr kr 'kubectl rollout restart'
+abbr --add gb 'git branch'
+abbr --add gba 'git branch --all'
+abbr --add gbd 'git branch -d'
 
-# ------------------ Python -----------------
-abbr vn 'python -m venv .venv'
-abbr psa 'source .venv/bin/activte.fish'
-abbr pd deactivate
+abbr --add gco 'git checkout'
+abbr --add gcob 'git checkout -b'
+abbr --add gmain 'git switch main'
+abbr --add gdev 'git switch develop'
 
-# --------------poetry -------------
-abbr p poetry
-abbr pa poetry add
-abbr pad 'poetry add --group dev'
-abbr pr poetry run
-abbr pi poetry install
-abbr psh poetry shell
-abbr pu poetry update
-abbr pb poetry build
-abbr pp poetry publish
+abbr --add gcm 'git commit -m'
+abbr --add gcs 'git commit -S -m'
+abbr --add gca 'git commit --amend --no-edit'
+abbr --add gcan 'git commit --amend --no-edit --no-verify'
 
-# -------------------------- Editors & System ----------------
-abbr vi nvim
-abbr vim nvim
-abbr v nvim
-abbr neogit 'nvim +Neogit'
-abbr vimc 'nvim ~/.config/nvim/init.lua'
-abbr nvrc 'nvim ~/.config/nvim'
+abbr --add gundo 'git reset --soft HEAD~1'
 
-abbr cls clear
-abbr c clear
-abbr ll 'eza -l --git'
-abbr la 'eza -la --git'
-abbr lt 'eza -T --git-ignore --icons'
-abbr l 'eza --icons'
-abbr reload 'source ~/.config/fish/config.fish'
-abbr path 'echo $PATH | tr " " "\n"'
-abbr src 'source ~/.config/fish/config.fish'
+abbr --add gd 'git diff'
+abbr --add gds 'git diff --staged'
+abbr --add gdt 'git difftool'
+abbr --add gdc 'git difftool --cached'
+
+abbr --add gf 'git fetch'
+abbr --add gfa 'git fetch --all --prune'
+
+abbr --add gl 'git pull'
+abbr --add glr 'git pull --rebase'
+
+abbr --add gm 'git merge'
+abbr --add gmf 'git merge --ff-only'
+
+abbr --add gp 'git push'
+abbr --add gpo 'git push origin'
+abbr --add gpt 'git push --tags'
+
+abbr --add gpr 'gh pr create'
+abbr --add gprv 'gh pr view --web'
+abbr --add gprc 'gh pr checkout'
+
+abbr --add gr 'git rebase -i'
+abbr --add gra 'git rebase --abort'
+abbr --add grc 'git rebase --continue'
+abbr --add grs 'git rebase --skip'
+
+abbr --add gs 'git status --short --branch'
+
+abbr --add gst 'git stash'
+abbr --add gsa 'git stash apply'
+abbr --add gsp 'git stash pop'
+abbr --add gsl 'git stash list'
+
+abbr --add gt 'git tag'
+abbr --add gta 'git tag -a'
+abbr --add gtd 'git tag -d'
+
+abbr --add gg 'git log --oneline --graph --decorate'
+abbr --add ggg 'git log --oneline --graph --decorate --show-signature'
+abbr --add gls 'git log --stat --oneline'
+
+abbr --add gprev 'git show HEAD~1'
+abbr --add gsha 'git rev-parse HEAD'
+abbr --add gshort 'git rev-parse --short HEAD'
+
+abbr --add gsync 'git fetch origin main && git rebase origin/main'
+abbr --add gprune 'git remote prune origin'
+
+# Destructive Git shortcuts are intentionally excluded.
+# Review commands before using reset --hard, clean, force-push,
+# branch deletion, or history rewriting.
 
 # ===========================================================
-# -------------------------- Completions --------------------
+# Docker and Compose
 # ===========================================================
-complete -c git -f
-complete -c docker -f
-complete -c docker-compose -f
-complete -c kubectl -f
-complete -c poetry -f
-complete -c python -f
+
+abbr --add d docker
+abbr --add dc 'docker compose'
+
+abbr --add dcb 'docker compose build'
+abbr --add dcd 'docker compose down'
+abbr --add dcu 'docker compose up --detach'
+abbr --add dcr 'docker compose run'
+abbr --add dcl 'docker compose logs'
+
+abbr --add dps 'docker ps'
+abbr --add dpsa 'docker ps --all'
+abbr --add di 'docker images'
+abbr --add dnet 'docker network ls'
+
+# Destructive Docker cleanup shortcuts are intentionally excluded.
+
+# ===========================================================
+# Kubernetes
+# ===========================================================
+
+abbr --add k kubectl
+abbr --add kctx kubectx
+abbr --add kns kubens
+
+abbr --add kgp 'kubectl get pods'
+abbr --add kgd 'kubectl get deployments'
+abbr --add kgs 'kubectl get services'
+
+abbr --add kl 'kubectl logs --follow'
+abbr --add ke 'kubectl exec --stdin --tty'
+abbr --add kd 'kubectl describe'
+abbr --add kr 'kubectl rollout restart'
+
+# ===========================================================
+# Python
+# ===========================================================
+
+abbr --add vn 'python3 -m venv .venv'
+abbr --add psa 'source .venv/bin/activate.fish'
+abbr --add pd deactivate
+
+# ===========================================================
+# Poetry
+# ===========================================================
+
+abbr --add p poetry
+abbr --add pa 'poetry add'
+abbr --add pad 'poetry add --group dev'
+abbr --add pr 'poetry run'
+abbr --add pi 'poetry install'
+abbr --add psh 'poetry shell'
+abbr --add pu 'poetry update'
+abbr --add pb 'poetry build'
+abbr --add pp 'poetry publish'
+
+# ===========================================================
+# Editors
+# ===========================================================
+
+abbr --add vi nvim
+abbr --add vim nvim
+abbr --add v nvim
+
+abbr --add neogit 'nvim +Neogit'
+
+# Neovim configuration is managed by hetfs/nvim-config.
+abbr --add vimc 'nvim ~/.config/nvim/init.lua'
+abbr --add nvrc 'nvim ~/.config/nvim'
+
+# ===========================================================
+# System Utilities
+# ===========================================================
+
+abbr --add cls clear
+abbr --add c clear
+
+abbr --add reload 'source ~/.config/fish/config.fish'
+abbr --add src 'source ~/.config/fish/config.fish'
+
+abbr --add path 'printf "%s\n" $PATH'
+
+# ===========================================================
+# eza
+# ===========================================================
+
+if command -q eza
+    abbr --add ll 'eza --long --git'
+    abbr --add la 'eza --long --all --git'
+    abbr --add lt 'eza --tree --git-ignore --icons'
+    abbr --add l 'eza --icons'
+end

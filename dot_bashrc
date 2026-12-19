@@ -4,89 +4,155 @@
 # │ H │ │ E │ │ T │ │ F │ │ S │
 # └───┘ └───┘ └───┘ └───┘ └───┘
 # ===========================================================
-# 🌍 HETFS LTD. Code for a Brighter Future
+# HETFS LTD. - Code for a Brighter Future
 # https://github.com/hetfs/archdotfiles
 # ===========================================================
 
-# Interactive shells only
+# Interactive Bash shells only.
 case $- in
-*i*) ;;
-*) return ;;
+  *i*) ;;
+  *) return ;;
 esac
 
+# Reject unsupported shells.
+if [ -z "${BASH_VERSION:-}" ]; then
+  return
+fi
+
 # ===== Environment =====
-export PATH="/usr/sbin:/usr/local/sbin:$HOME/.local/bin:$CARGO_HOME/bin:$GOPATH/bin:$NPM_CONFIG_PREFIX/bin:$TFENV/bin:$XDG_DATA_HOME/nvim/mason/bin:$PATH"
+
+# Add existing directories to PATH without duplicates.
+_hetfs_prepend_path() {
+  local directory
+
+  for directory in "$@"; do
+    [ -d "$directory" ] || continue
+
+    case ":${PATH}:" in
+      *":${directory}:"*) ;;
+      *) PATH="${directory}${PATH:+:${PATH}}" ;;
+    esac
+  done
+}
+
+_hetfs_prepend_path \
+  /usr/sbin \
+  /usr/local/sbin \
+  "$HOME/.local/bin" \
+  "${CARGO_HOME:-$HOME/.cargo}/bin" \
+  "${GOPATH:-$HOME/go}/bin" \
+  "${NPM_CONFIG_PREFIX:+$NPM_CONFIG_PREFIX/bin}" \
+  "${TFENV:+$TFENV/bin}" \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin"
+
+export PATH
+
+unset -f _hetfs_prepend_path
+
 export NVM_DIR="$HOME/.config/nvm"
 export MANPAGER='nvim --cmd ":lua vim.g.noplugins=1" +Man!'
 export MANWIDTH=999
+
 export EDITOR=nvim
 export VISUAL=nvim
-CDPATH="."
+
+# Do not export CDPATH. Keep directory changes predictable.
+CDPATH=.
 
 # ===== Shell Options =====
-if [ -n "$BASH_VERSION" ]; then
-  PS1='\n\w\n\$ '
-  set -o noclobber
-  shopt -s checkwinsize globstar nocaseglob histappend cmdhist autocd dirspell cdspell
 
-  PROMPT_DIRTRIM=2
+PS1='\n\w\n\$ '
 
-  bind Space:magic-space
-  bind 'set completion-ignore-case on'
-  bind 'set completion-map-case on'
-  bind 'set show-all-if-ambiguous on'
-  bind 'set mark-symlinked-directories on'
+set -o noclobber
 
-elif [ -n "$ZSH_VERSION" ]; then
-  setopt append_history hist_ignore_dups share_history inc_append_history extended_history hist_ignore_space
-fi
+shopt -s \
+  autocd \
+  cdspell \
+  checkwinsize \
+  cmdhist \
+  dirspell \
+  globstar \
+  histappend \
+  nocaseglob
+
+PROMPT_DIRTRIM=2
 
 # ===== History =====
+
 export HISTSIZE=100000
 export HISTFILESIZE=100000
-export HISTIGNORE="&:[ ]*:exit:ls:bg:fg:history:clear"
+export HISTIGNORE='&:[ ]*:exit:ls:bg:fg:history:clear'
 export HISTTIMEFORMAT='%F %T '
 
-if [ -n "$BASH_VERSION" ]; then
-  PROMPT_COMMAND='[ $? -eq 0 ] && { history -a; history -n; }'
+# Append history instead of overwriting it.
+shopt -s histappend
 
-  # Deduplicate history
-  trap '
-    [ -f "$HISTFILE" ] &&
-    awk '\''!seen[$0]++'\'' "$HISTFILE" > "${HISTFILE}.tmp" &&
-    mv "${HISTFILE}.tmp" "$HISTFILE"
-  ' EXIT
+# Synchronize history between interactive Bash sessions.
+_hetfs_sync_history() {
+  history -a
+  history -n
+}
 
-  bind '"\e[A": history-search-backward'
-  bind '"\e[B": history-search-forward'
-fi
+# Preserve existing PROMPT_COMMAND entries.
+# Bash supports both scalar and array PROMPT_COMMAND values.
+case "$(declare -p PROMPT_COMMAND 2>/dev/null)" in
+  "declare -a"*)
+    case " ${PROMPT_COMMAND[*]} " in
+      *" _hetfs_sync_history "*) ;;
+      *) PROMPT_COMMAND+=(_hetfs_sync_history) ;;
+    esac
+    ;;
+  *)
+    case ";${PROMPT_COMMAND-};" in
+      *";_hetfs_sync_history;"*) ;;
+      *)
+        PROMPT_COMMAND="${PROMPT_COMMAND:+${PROMPT_COMMAND};}_hetfs_sync_history"
+        ;;
+    esac
+    ;;
+esac
+
+# ===== Readline =====
+
+bind Space:magic-space
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
+
+bind 'set completion-ignore-case on'
+bind 'set completion-map-case on'
+bind 'set show-all-if-ambiguous on'
+bind 'set mark-symlinked-directories on'
+bind 'set colored-stats on'
+bind 'set colored-completion-prefix on'
+bind 'set page-completions off'
+bind 'set completion-query-items 0'
 
 # ===== Aliases =====
-alias c="clear"
-alias cls="clear"
-alias e="$EDITOR"
-alias se="sudo $EDITOR"
 
-alias cd..="cd ../"
-alias rmrf="rm -rf"
-alias psef="ps -ef"
-alias vi="nvim"
-alias vim="nvim"
-alias nv="nvim"
-alias cat="bat"
-alias shell="exec \$SHELL -l"
+alias c='clear'
+alias cls='clear'
 
-alias mkdir="mkdir -p"
-alias cp="cp -r"
-alias scp="scp -r"
+alias e='nvim'
+alias se='sudo nvim'
+
+alias 'cd..=cd ../'
+alias psef='ps -ef'
+
+alias vi='nvim'
+alias vim='nvim'
+alias nv='nvim'
+alias cat='bat'
+
+alias shell='exec "$SHELL" -l'
 
 alias tree='tree -CAFa -I "CVS|*.*.package|.svn|.git|.hg|node_modules|bower_components" --dirsfirst'
-alias curlh="curl -sILX GET"
+alias curlh='curl -sILX GET'
 
-alias zz="exit"
-alias xyzzy="echo nothing happens"
+alias zz='exit'
+alias xyzzy='echo nothing happens'
 
 # ===== Git Aliases =====
+
 alias g='git'
 alias ga='git add .'
 alias gap='git add -p'
@@ -95,21 +161,25 @@ alias gds='git diff --staged'
 alias gs='git status -sb'
 alias gl='git pull'
 alias gp='git push'
-alias gpf='git push -f'
 alias gco='git checkout'
 alias gcob='git checkout -b'
 alias gundo='git reset --soft HEAD~1'
-alias gclean='git clean -xdf'
 alias gg='git log --oneline --graph --decorate'
 
+# Destructive Git operations are intentionally not aliased.
+# Use explicit Git commands after reviewing their effects.
+
 # ===== Docker =====
+
 alias d='docker'
-alias dc='docker-compose'
+alias dc='docker compose'
 alias dps='docker ps'
 alias di='docker images'
-alias dclean='docker system prune -af'
+
+# Destructive Docker cleanup is intentionally not aliased.
 
 # ===== Kubernetes =====
+
 alias k='kubectl'
 alias kgp='kubectl get pods'
 alias kgd='kubectl get deployments'
@@ -117,77 +187,118 @@ alias kgs='kubectl get svc'
 alias kl='kubectl logs -f'
 
 # ===== Python =====
-alias py="python3"
-alias pv='python -m venv .venv'
+
+alias py='python3'
+alias pv='python3 -m venv .venv'
 alias psa='source .venv/bin/activate'
 alias pd='deactivate'
 
 # ===== Poetry =====
+
 alias p='poetry'
 alias pa='poetry add'
 alias pad='poetry add --group dev'
 alias pi='poetry install'
 alias psh='poetry shell'
 
-# ===== System/Editor =====
+# ===== System and Editor =====
+
 alias neogit='nvim +Neogit'
-alias vimc='nvim ~/.config/nvim/init.lua'
-alias nvrc='nvim ~/.config/nvim'
+alias vimc='nvim "$HOME/.config/nvim/init.lua"'
+alias nvrc='nvim "$HOME/.config/nvim"'
+
 alias ll='eza -lh --icons=always --group-directories-first'
 alias la='eza -lha --icons=always --group-directories-first'
 alias lt='eza --tree --level=2 --icons'
 
-alias reload='source ~/.bashrc'
-alias src='source ~/.bashrc'
+alias reload='source "$HOME/.bashrc"'
+alias src='source "$HOME/.bashrc"'
 
-# ===== eza Theme Auto-Switch =====
-case "$COLORFGBG" in
-*light*) export EZA_THEME="catppuccin-latte" ;;
-*) export EZA_THEME="catppuccin-mocha" ;;
+# ===== eza Theme =====
+
+case "${COLORFGBG:-}" in
+  *light*)
+    export EZA_THEME='catppuccin-latte'
+    ;;
+  *)
+    export EZA_THEME='catppuccin-mocha'
+    ;;
 esac
 
 # ===== Custom Functions =====
+
+# Display file permissions in a numeric-style format.
 l() {
-  ls -gGAhF --color=always "$@" |
-    sed -e 's/--x/1/g;s/-w-/2/g;s/-wx/3/g;s/r--/4/g;s/r-x/5/g;s/rw-/6/g;s/rwx/7/g;s/---/0/g;s/rwt/7/g' |
-    sed 's/^\(....\) [[:digit:]]/\1 /'
+  command ls -gGAhF --color=always "$@" |
+    sed \
+      -e 's/--x/1/g;s/-w-/2/g;s/-wx/3/g;s/r--/4/g;s/r-x/5/g;s/rw-/6/g;s/rwx/7/g;s/---/0/g;s/rwt/7/g' |
+    sed 's/^\(....\) [[:digit:]] /\1 /'
 }
 
+# Change the current directory to Yazi's final working directory.
 y() {
   local tmp cwd
-  tmp=$(mktemp -t "yazi-cwd.XXXXXX")
-  yazi "$@" --cwd-file="$tmp"
-  IFS= read -r -d '' cwd <"$tmp"
-  [[ -n "$cwd" && "$cwd" != "$PWD" ]] && cd -- "$cwd"
-  rm -f "$tmp"
+  local status
+
+  tmp=$(mktemp "${TMPDIR:-/tmp}/yazi-cwd.XXXXXX") || return 1
+
+  command yazi "$@" --cwd-file="$tmp"
+  status=$?
+
+  if [ -s "$tmp" ]; then
+    IFS= read -r cwd < "$tmp"
+
+    if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+      cd -- "$cwd" || {
+        rm -f -- "$tmp"
+        return 1
+      }
+    fi
+  fi
+
+  rm -f -- "$tmp"
+
+  return "$status"
 }
 
 # ===== Bash Completion =====
+
 if ! shopt -oq posix; then
-  source /usr/share/bash-completion/bash_completion 2>/dev/null
+  if [ -r /usr/share/bash-completion/bash_completion ]; then
+    source /usr/share/bash-completion/bash_completion
+  fi
 fi
 
-bind 'set show-all-if-ambiguous on'
-bind 'set completion-ignore-case on'
-bind 'set colored-stats on'
-bind 'TAB: menu-complete'
-bind 'set page-completions off'
-bind 'set completion-query-items 0'
-bind 'set colored-completion-prefix on'
+# Load user-defined Bash completions.
+if [ -d "$HOME/.bash_completion.d" ]; then
+  for file in "$HOME"/.bash_completion.d/*.bash; do
+    [ -f "$file" ] || continue
+    [ -r "$file" ] || continue
 
-# Load custom completions
-if [ -d ~/.bash_completion.d ]; then
-  for file in ~/.bash_completion.d/*.bash; do
     source "$file"
   done
 fi
 
 # ===== Starship Prompt =====
+
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-eval "$(starship init bash)"
+
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init bash)"
+fi
 
 # ===== zoxide =====
-eval "$(zoxide init bash)"
+
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init bash)"
+fi
 
 # ===== FZF Theme =====
-source ~/.config/fzf/themes/catppuccin-fzf-mocha.sh 2>/dev/null
+
+FZF_THEME="$HOME/.config/fzf/themes/catppuccin-fzf-mocha.sh"
+
+if [ -r "$FZF_THEME" ]; then
+  source "$FZF_THEME"
+fi
+
+unset FZF_THEME

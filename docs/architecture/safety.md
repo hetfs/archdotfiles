@@ -29,7 +29,7 @@ Every managed application configuration must have one canonical owner.
 The repository must not overwrite or duplicate configuration managed by:
 
 - [`hetfs/shell-config`](https://github.com/hetfs/shell-config)
-- [`hetfs/win-config`](https://github.com/hetfs/win-config)
+- [`hetfs/pwsh-config`](https://github.com/hetfs/pwsh-config)
 - [`hetfs/nvim-config`](https://github.com/hetfs/nvim-config)
 - [`hetfs/wezterm-config`](https://github.com/hetfs/wezterm-config)
 

@@ -1,4 +1,8 @@
+<div align="center">
+
 # Arch Dotfiles
+
+</div>
 
 **Repository:** [hetfs/archdotfiles](https://github.com/hetfs/archdotfiles)  
 **Platform:** Arch Linux  

@@ -1,4 +1,4 @@
-# HETFS Arch Dotfiles
+# Arch Dotfiles
 
 **Repository:** [hetfs/archdotfiles](https://github.com/hetfs/archdotfiles)  
 **Platform:** Arch Linux  
